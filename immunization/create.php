@@ -8,7 +8,7 @@ if (!$children) {
     set_flash('info', 'Tambahkan data anak terlebih dahulu.');
     redirect('children/create.php');
 }
-$pre = query_int('child_id');
+$pre = child_preselect_id();
 $data = imm_defaults(($pre && find_child($pre)) ? $pre : (count($children) === 1 ? (int) $children[0]['id'] : 0));
 // Isi cepat dari jadwal referensi
 if (query('vaccine') !== '') {

@@ -15,21 +15,28 @@ $layout = 'print';
 $useChart = true;
 require APP_ROOT . '/includes/header.php';
 ?>
-<div class="content" style="max-width: 960px;">
-    <div class="no-print d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+<div class="content report-document" style="max-width: 960px;">
+    <div class="no-print report-toolbar d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
         <a href="<?= e(url('reports/index.php?' . http_build_query(['child_id' => $child['id'], 'from' => $from, 'to' => $to]))) ?>" class="btn btn-light border"><i class="fa-solid fa-arrow-left me-1"></i> Kembali</a>
-        <button type="button" class="btn btn-primary js-print"><i class="fa-solid fa-print me-1"></i> Cetak / Simpan PDF</button>
+        <div class="report-toolbar-actions d-flex flex-wrap align-items-center gap-3 ms-auto">
+            <?php if ($child['photo']): ?>
+                <label class="form-check mb-0"><input class="form-check-input" type="checkbox" id="toggleReportPhoto"><span class="form-check-label">Tampilkan foto anak</span></label>
+            <?php else: ?>
+                <span class="small text-muted">Foto anak belum tersedia</span>
+            <?php endif; ?>
+            <button type="button" class="btn btn-primary js-print"><i class="fa-solid fa-print me-1"></i> Cetak / Simpan PDF</button>
+        </div>
     </div>
 
-    <div class="d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
-        <div class="d-flex align-items-center gap-2">
+    <div class="report-header d-flex justify-content-between align-items-start border-bottom pb-2 mb-3">
+        <div class="report-brand d-flex align-items-center gap-2">
             <img src="<?= e(asset('images/logo.svg')) ?>" alt="" width="40" height="40">
             <div>
                 <h1 class="h5 mb-0">Laporan Tumbuh Kembang Anak</h1>
                 <div class="small text-muted"><?= e(APP_NAME) ?> · dicetak <?= e(datetime_indo(date('Y-m-d H:i:s'))) ?></div>
             </div>
         </div>
-        <div class="text-end small">
+        <div class="report-meta text-end small">
             <div>Periode: <strong><?= e(tgl_indo($from)) ?> – <?= e(tgl_indo($to)) ?></strong></div>
             <div>Orangtua: <?= e($user['full_name']) ?></div>
         </div>
@@ -39,15 +46,20 @@ require APP_ROOT . '/includes/header.php';
     <div class="card mb-3">
         <div class="card-header">1. Profil Anak</div>
         <div class="card-body">
-            <div class="row small g-2">
-                <div class="col-6 col-md-4"><span class="text-muted">Nama</span><div class="fw-bold"><?= e($child['full_name']) ?></div></div>
-                <div class="col-6 col-md-4"><span class="text-muted">Jenis kelamin</span><div class="fw-bold"><?= e(gender_label($child['gender'])) ?></div></div>
-                <div class="col-6 col-md-4"><span class="text-muted">Tempat, tanggal lahir</span><div class="fw-bold"><?= e(($child['birth_place'] ? $child['birth_place'] . ', ' : '') . tgl_indo($child['birth_date'])) ?></div></div>
-                <div class="col-6 col-md-4"><span class="text-muted">Usia pada tanggal laporan (<?= e(tgl_indo($to)) ?>)</span><div class="fw-bold"><?= e(age_label($child['birth_date'], $to)) ?></div></div>
-                <div class="col-6 col-md-4"><span class="text-muted">Berat / panjang lahir</span><div class="fw-bold"><?= $child['birth_weight'] ? e(num($child['birth_weight'], 2)) . ' kg' : '-' ?> / <?= $child['birth_length'] ? e(num($child['birth_length'])) . ' cm' : '-' ?></div></div>
-                <div class="col-6 col-md-4"><span class="text-muted">Alergi yang dicatat</span><div class="fw-bold text-danger"><?= $data['allergies'] ? e(implode('; ', $data['allergies'])) : '<span class="text-body">Tidak ada catatan</span>' ?></div></div>
-                <?php if ($child['birth_history']): ?><div class="col-12"><span class="text-muted">Riwayat kelahiran</span><div><?= nl2br(e($child['birth_history'])) ?></div></div><?php endif; ?>
-                <?php if ($child['notes']): ?><div class="col-12"><span class="text-muted">Catatan</span><div><?= nl2br(e($child['notes'])) ?></div></div><?php endif; ?>
+            <div class="report-profile-layout">
+            <?php if ($child['photo']): ?>
+                <img src="<?= e(url('children/photo.php?id=' . (int) $child['id'])) ?>" alt="Foto <?= e($child['full_name']) ?>" id="reportChildPhoto" class="report-child-photo d-none" loading="eager">
+            <?php endif; ?>
+            <div class="report-profile-details small">
+                <div><span class="text-muted">Nama</span><div class="fw-bold"><?= e($child['full_name']) ?></div></div>
+                <div><span class="text-muted">Jenis kelamin</span><div class="fw-bold"><?= e(gender_label($child['gender'])) ?></div></div>
+                <div><span class="text-muted">Tempat, tanggal lahir</span><div class="fw-bold"><?= e(($child['birth_place'] ? $child['birth_place'] . ', ' : '') . tgl_indo($child['birth_date'])) ?></div></div>
+                <div><span class="text-muted">Usia pada tanggal laporan (<?= e(tgl_indo($to)) ?>)</span><div class="fw-bold"><?= e(age_label($child['birth_date'], $to)) ?></div></div>
+                <div><span class="text-muted">Berat / panjang lahir</span><div class="fw-bold"><?= $child['birth_weight'] ? e(num($child['birth_weight'], 2)) . ' kg' : '-' ?> / <?= $child['birth_length'] ? e(num($child['birth_length'])) . ' cm' : '-' ?></div></div>
+                <div><span class="text-muted">Alergi yang dicatat</span><div class="fw-bold text-danger"><?= $data['allergies'] ? e(implode('; ', $data['allergies'])) : '<span class="text-body">Tidak ada catatan</span>' ?></div></div>
+                <?php if ($child['birth_history']): ?><div class="report-profile-wide"><span class="text-muted">Riwayat kelahiran</span><div><?= nl2br(e($child['birth_history'])) ?></div></div><?php endif; ?>
+                <?php if ($child['notes']): ?><div class="report-profile-wide"><span class="text-muted">Catatan</span><div><?= nl2br(e($child['notes'])) ?></div></div><?php endif; ?>
+            </div>
             </div>
         </div>
     </div>
@@ -91,12 +103,12 @@ require APP_ROOT . '/includes/header.php';
         <div class="card-body">
             <div class="row g-2">
                 <?php if ($payload['who']): ?>
-                    <div class="col-6"><div class="small fw-bold mb-1">Berat menurut umur (kurva WHO)</div><div class="chart-box"><canvas id="wWeight"></canvas></div></div>
-                    <div class="col-6"><div class="small fw-bold mb-1">Panjang/tinggi menurut umur (kurva WHO)</div><div class="chart-box"><canvas id="wHeight"></canvas></div></div>
-                    <?php if ($payload['byAge']['head']): ?><div class="col-6"><div class="small fw-bold mb-1">Lingkar kepala menurut umur (kurva WHO)</div><div class="chart-box"><canvas id="wHead"></canvas></div></div><?php endif; ?>
+                    <div class="col-12 col-md-6"><div class="small fw-bold mb-1">Berat menurut umur (kurva WHO)</div><div class="chart-box"><canvas id="wWeight"></canvas></div></div>
+                    <div class="col-12 col-md-6"><div class="small fw-bold mb-1">Panjang/tinggi menurut umur (kurva WHO)</div><div class="chart-box"><canvas id="wHeight"></canvas></div></div>
+                    <?php if ($payload['byAge']['head']): ?><div class="col-12 col-md-6"><div class="small fw-bold mb-1">Lingkar kepala menurut umur (kurva WHO)</div><div class="chart-box"><canvas id="wHead"></canvas></div></div><?php endif; ?>
                 <?php else: ?>
-                    <div class="col-6"><div class="small fw-bold mb-1">Berat badan</div><div class="chart-box"><canvas id="cWeight"></canvas></div></div>
-                    <div class="col-6"><div class="small fw-bold mb-1">Panjang/tinggi badan</div><div class="chart-box"><canvas id="cHeight"></canvas></div></div>
+                    <div class="col-12 col-md-6"><div class="small fw-bold mb-1">Berat badan</div><div class="chart-box"><canvas id="cWeight"></canvas></div></div>
+                    <div class="col-12 col-md-6"><div class="small fw-bold mb-1">Panjang/tinggi badan</div><div class="chart-box"><canvas id="cHeight"></canvas></div></div>
                 <?php endif; ?>
             </div>
         </div>
@@ -195,9 +207,12 @@ require APP_ROOT . '/includes/header.php';
     <div class="small text-muted border-top pt-2">
         Catatan untuk tenaga kesehatan: laporan ini disusun dari data yang dimasukkan orangtua melalui aplikasi <?= e(APP_NAME) ?> dan merupakan alat bantu pemantauan, bukan diagnosis medis.
     </div>
+    <footer class="report-footer">Dicetak menggunakan APP BALITA © <?= e(date('Y')) ?> · <?= e(tgl_indo(today())) ?></footer>
 </div>
 <?php
 $pageScripts = '<script src="' . e(asset('js/charts.js')) . '"></script>'
     . '<script>Chart.defaults.animation = false; Chart.defaults.font.size = 10; renderGrowthCharts(' . json_encode($payload, JSON_HEX_TAG | JSON_HEX_AMP) . ');'
-    . 'window.addEventListener("beforeprint", () => { for (const id in Chart.instances) Chart.instances[id].resize(); });</script>';
+    . 'window.addEventListener("beforeprint", () => { for (const id in Chart.instances) Chart.instances[id].resize(); });'
+    . 'const photoToggle = document.getElementById("toggleReportPhoto"); const reportPhoto = document.getElementById("reportChildPhoto");'
+    . 'if (photoToggle && reportPhoto) photoToggle.addEventListener("change", () => reportPhoto.classList.toggle("d-none", !photoToggle.checked));</script>';
 require APP_ROOT . '/includes/footer.php';

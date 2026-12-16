@@ -8,7 +8,7 @@
  *
  * Naikkan CACHE_VERSION setiap kali daftar PRECACHE diubah.
  */
-const CACHE_VERSION = 'pb-v4';
+const CACHE_VERSION = 'pb-v5';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const FONT_CACHE = CACHE_VERSION + '-fonts';
 

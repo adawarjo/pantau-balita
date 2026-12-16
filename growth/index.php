@@ -3,7 +3,7 @@ require_once dirname(__DIR__) . '/includes/bootstrap.php';
 require_login();
 
 $children = user_children();
-$childId = query_int('child_id');
+$childId = child_filter_id(true);
 $from = query('from');
 $to = query('to');
 $q = query('q');

@@ -30,6 +30,10 @@ return [
             ['perbaikan', 'Perbaikan gagal membuka formulir catat imunisasi pada MySQL 8.4.'],
             ['peningkatan', 'Saat pengingat imunisasi ditandai selesai, pengguna dapat langsung membuka formulir catatan imunisasi dengan anak, vaksin, dan dosis terisi.'],
             ['peningkatan', 'Navigasi seluler lebih nyaman di Android dengan panel menu yang menyesuaikan lebar layar dan area sentuh lebih besar.'],
+            ['baru', 'Pilihan anak global di bilah atas tersimpan di sesi dan menjadi filter bawaan saat berpindah menu.'],
+            ['peningkatan', 'Opsi untuk menyertakan foto anak saat mencetak atau menyimpan laporan PDF.'],
+            ['peningkatan', 'Footer laporan mencantumkan aplikasi pembuat dan tanggal cetak.'],
+            ['peningkatan', 'Tampilan laporan menyesuaikan layar ponsel dan desktop, termasuk susunan grafik dan profil anak.'],
         ],
     ],
     [

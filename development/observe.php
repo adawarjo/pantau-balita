@@ -9,7 +9,8 @@ if (!$children) {
     redirect('children/create.php');
 }
 $src = is_post() ? $_POST : $_GET;
-$childId = (isset($src['child_id']) && ctype_digit((string) $src['child_id'])) ? (int) $src['child_id'] : (int) $children[0]['id'];
+$childId = (isset($src['child_id']) && ctype_digit((string) $src['child_id'])) ? (int) $src['child_id'] : selected_child_id();
+if ($childId > 0) remember_selected_child($childId);
 $child = require_child($childId);
 
 $groups = dev_age_groups();

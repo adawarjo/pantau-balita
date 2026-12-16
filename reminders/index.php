@@ -5,7 +5,7 @@ require_login();
 $uid = current_user_id();
 sync_immunization_reminders($uid);
 $children = user_children();
-$childId = query_int('child_id');
+$childId = child_filter_id(true);
 $status = query('status', 'active');
 if (!in_array($status, ['active', 'done', 'all'], true)) {
     $status = 'active';

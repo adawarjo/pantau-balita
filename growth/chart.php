@@ -8,7 +8,7 @@ if (!$children) {
     set_flash('info', 'Tambahkan data anak terlebih dahulu.');
     redirect('children/create.php');
 }
-$childId = query_int('child_id') ?: (int) $children[0]['id'];
+$childId = child_filter_id();
 $child = require_child($childId);
 
 $st = db()->prepare('SELECT * FROM growth_records WHERE child_id = ? ORDER BY measured_at ASC, id ASC');

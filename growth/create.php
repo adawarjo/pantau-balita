@@ -8,10 +8,7 @@ if (!$children) {
     set_flash('info', 'Tambahkan data anak terlebih dahulu.');
     redirect('children/create.php');
 }
-$preselect = query_int('child_id');
-if ($preselect && !find_child($preselect)) {
-    $preselect = 0;
-}
+$preselect = child_preselect_id();
 $data = growth_defaults($preselect ?: (count($children) === 1 ? (int) $children[0]['id'] : 0));
 $errors = [];
 

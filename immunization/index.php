@@ -4,7 +4,7 @@ require_login();
 
 $uid = current_user_id();
 $children = user_children();
-$childId = query_int('child_id');
+$childId = child_filter_id(true);
 $child = $childId ? require_child($childId) : null;
 
 $cond = 'c.user_id = ?' . ($childId ? ' AND i.child_id = ?' : '');

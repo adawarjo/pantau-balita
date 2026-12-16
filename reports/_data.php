@@ -15,7 +15,7 @@ function report_params(): array
         set_flash('info', 'Tambahkan data anak terlebih dahulu.');
         redirect('children/create.php');
     }
-    $childId = query_int('child_id') ?: (int) $children[0]['id'];
+    $childId = child_filter_id();
     $child = require_child($childId);
     $from = query('from');
     $to = query('to');

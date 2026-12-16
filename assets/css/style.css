@@ -71,13 +71,16 @@ h1, h2, h3, h4, h5, h6 { font-weight: 800; letter-spacing: -.01em; }
 
 .topbar { position: sticky; top: 0; z-index: 1020; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: rgba(247,246,242,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--pb-border); }
 @media (min-width: 992px) { .topbar { padding: 14px 32px; } }
-.topbar-title { font-size: 1.15rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-title { flex: 1; min-width: 0; font-size: 1.15rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar-child-form { display: flex; align-items: center; gap: 6px; flex: 0 1 250px; min-width: 0; }
+.topbar-child-label { flex: 0 0 auto; margin: 0; white-space: nowrap; font-size: .8rem; font-weight: 700; color: var(--pb-muted); }
+.topbar-child-select { flex: 1 1 0; width: 0; min-width: 0; padding-right: 2rem; font-weight: 700; }
 .btn-user { background: var(--pb-surface); border: 1px solid var(--pb-border); border-radius: 999px; font-weight: 700; padding: .4rem .9rem; }
 .btn-user .fa-circle-user { color: var(--pb-primary); }
 
 .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030; display: flex; background: var(--pb-surface); border-top: 1px solid var(--pb-border); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); }
 .bottom-nav a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: .7rem; font-weight: 700; color: var(--pb-muted); text-decoration: none; padding: 4px 0; border-radius: 10px; }
-.bottom-nav a i { font-size: 1.1rem; }
+.bottom-nav a i { font-size: 1.2rem; }
 .bottom-nav a.active { color: var(--pb-primary-dark); background: var(--pb-primary-soft); }
 @media (max-width: 991.98px) {
     .sidebar { --bs-offcanvas-width: min(86vw, 320px); }
@@ -88,7 +91,15 @@ h1, h2, h3, h4, h5, h6 { font-weight: 800; letter-spacing: -.01em; }
 }
 @media (max-width: 360px) {
     .bottom-nav a { font-size: .64rem; }
-    .bottom-nav a i { font-size: 1rem; }
+    .bottom-nav a i { font-size: 1.1rem; }
+}
+@media (max-width: 575.98px) {
+    .topbar { gap: 7px; padding-right: 10px; padding-left: 10px; }
+    .topbar-title { font-size: 1rem; }
+    .topbar-child-form { flex: 0 1 46vw; }
+    .topbar-child-label { font-size: .68rem; }
+    .topbar-child-select { font-size: .78rem; padding: .5rem 1.6rem .5rem .55rem; }
+    .btn-user { padding: .4rem .6rem; }
 }
 
 .app-footer { padding: 24px 0 8px; text-align: center; }
@@ -185,6 +196,25 @@ img.avatar { object-fit: cover; background: #eee; }
 
 /* ---------- Cetak ---------- */
 .print-only { display: none; }
+.report-profile-layout { display: flex; align-items: flex-start; gap: 16px; }
+.report-profile-details { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.report-profile-wide { grid-column: 1 / -1; }
+.report-child-photo { flex: 0 0 104px; width: 104px; height: 104px; object-fit: cover; border-radius: 14px; border: 1px solid var(--pb-border); }
+.report-footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--pb-border); text-align: center; color: var(--pb-muted); font-size: .78rem; }
+@media (max-width: 575.98px) {
+    .report-document { padding: 14px 10px 96px; }
+    .report-document .card-body { padding: 14px; }
+    .report-toolbar { align-items: stretch !important; }
+    .report-toolbar-actions { flex: 1 0 100%; justify-content: space-between; gap: 8px !important; margin-left: 0 !important; }
+    .report-toolbar-actions .btn { white-space: nowrap; }
+    .report-header { flex-direction: column; gap: 10px; }
+    .report-brand { align-items: flex-start !important; }
+    .report-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; text-align: left !important; }
+    .report-profile-layout { gap: 10px; }
+    .report-child-photo { flex-basis: 76px; width: 76px; height: 76px; }
+    .report-profile-details { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+    .report-profile-wide { grid-column: auto; }
+}
 @media print {
     @page { size: A4; margin: 14mm 12mm; }
     body { background: #fff !important; font-size: 11.5px; color: #000; }

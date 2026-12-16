@@ -307,6 +307,52 @@ function user_children(): array
     return $st->fetchAll();
 }
 
+/** Anak aktif untuk pemilih global di bilah atas, disimpan per sesi login. */
+function selected_child_id(): int
+{
+    $children = user_children();
+    if (!$children) {
+        unset($_SESSION['selected_child_id']);
+        return 0;
+    }
+
+    $selected = (int) ($_SESSION['selected_child_id'] ?? 0);
+    foreach ($children as $child) {
+        if ((int) $child['id'] === $selected) return $selected;
+    }
+
+    $selected = (int) $children[0]['id'];
+    $_SESSION['selected_child_id'] = $selected;
+    return $selected;
+}
+
+/** Simpan pilihan hanya jika anak memang dimiliki user yang sedang login. */
+function remember_selected_child(int $childId): bool
+{
+    if (!find_child($childId)) return false;
+    $_SESSION['selected_child_id'] = $childId;
+    return true;
+}
+
+/** Gunakan filter anak dari URL bila ada, sekaligus jadikan pilihan aktif sesi. */
+function child_filter_id(bool $allowAll = false): int
+{
+    if (array_key_exists('child_id', $_GET)) {
+        $requested = query_int('child_id', -1);
+        if ($requested === 0 && $allowAll) return 0;
+        if ($requested > 0 && remember_selected_child($requested)) return $requested;
+    }
+    return selected_child_id();
+}
+
+/** Anak bawaan untuk formulir tambah, mengikuti pilihan sesi atau URL tepercaya. */
+function child_preselect_id(): int
+{
+    $requested = query_int('child_id');
+    if ($requested > 0 && remember_selected_child($requested)) return $requested;
+    return selected_child_id();
+}
+
 /** Ambil anak hanya jika milik user yang login */
 function find_child(int $childId): ?array
 {

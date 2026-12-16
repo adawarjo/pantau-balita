@@ -13,6 +13,8 @@ if (!defined('APP_INIT')) {
 $pageTitle  = $pageTitle ?? APP_NAME;
 $activeMenu = $activeMenu ?? '';
 $layout     = $layout ?? 'app';
+$topChildren = $layout === 'app' ? user_children() : [];
+$topChildId = $layout === 'app' ? selected_child_id() : 0;
 ?>
 <!doctype html>
 <html lang="id">
@@ -50,6 +52,18 @@ $layout     = $layout ?? 'app';
                 <i class="fa-solid fa-bars"></i>
             </button>
             <h1 class="topbar-title"><?= e($pageTitle) ?></h1>
+            <?php if ($topChildren): ?>
+            <form method="post" action="<?= e(url('children/select.php')) ?>" class="topbar-child-form">
+                <?= csrf_field() ?>
+                <input type="hidden" name="return" value="<?= e($_SERVER['REQUEST_URI'] ?? url('dashboard.php')) ?>">
+                <label class="topbar-child-label" for="topbar-child-id">Pilih anak:</label>
+                <select class="form-select topbar-child-select js-auto-submit" id="topbar-child-id" name="child_id" aria-label="Pilih anak">
+                    <?php foreach ($topChildren as $childOption): ?>
+                        <option value="<?= (int) $childOption['id'] ?>" <?= (int) $childOption['id'] === $topChildId ? 'selected' : '' ?>><?= e($childOption['full_name']) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </form>
+            <?php endif; ?>
             <div class="dropdown ms-auto">
                 <button class="btn btn-user dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="fa-solid fa-circle-user"></i>
