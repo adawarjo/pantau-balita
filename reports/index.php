@@ -14,7 +14,7 @@ require APP_ROOT . '/includes/header.php';
 ?>
 <form method="get" class="card card-body filter-bar mb-3">
     <div class="row g-2 align-items-end">
-        <div class="col-md-4"><label class="form-label small" for="child_id">Anak</label><select class="form-select" id="child_id" name="child_id"><?= child_options($children, (int) $child['id']) ?></select></div>
+        <div class="col-md-4"><label class="form-label small" for="child_id">Anak</label><select class="form-select child-select" id="child_id" name="child_id"><?= child_options($children, (int) $child['id']) ?></select></div>
         <div class="col-6 col-md-3"><label class="form-label small" for="from">Periode dari</label><input type="date" class="form-control" id="from" name="from" value="<?= e($from) ?>"></div>
         <div class="col-6 col-md-3"><label class="form-label small" for="to">Sampai (tanggal laporan)</label><input type="date" class="form-control" id="to" name="to" value="<?= e($to) ?>" max="<?= e(today()) ?>"></div>
         <div class="col-md-2"><button class="btn btn-primary w-100" type="submit"><i class="fa-solid fa-magnifying-glass me-1"></i> Tampilkan</button></div>

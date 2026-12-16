@@ -41,6 +41,7 @@ if (is_post()) {
         );
         $st->execute([$clean['full_name'], $photo, $clean['gender'], $clean['birth_place'], $clean['birth_date'], $clean['birth_weight'],
             $clean['birth_length'], $clean['birth_history'], $clean['notes'], $child['id'], current_user_id()]);
+        sync_immunization_reminders(current_user_id());
         set_flash('success', 'Profil anak berhasil diperbarui.');
         redirect('children/detail.php?id=' . $child['id']);
     }

@@ -26,7 +26,7 @@ require APP_ROOT . '/includes/header.php';
 ?>
 <form method="get" class="d-flex flex-wrap gap-2 align-items-center mb-3">
     <label for="child_id" class="fw-bold">Anak:</label>
-    <select id="child_id" name="child_id" class="form-select w-auto js-auto-submit"><?= child_options($children, $childId) ?></select>
+    <select id="child_id" name="child_id" class="form-select child-select w-auto js-auto-submit"><?= child_options($children, $childId) ?></select>
     <span class="text-muted small"><?= e(gender_label($child['gender'])) ?> · <?= e(age_label($child['birth_date'])) ?></span>
     <a href="<?= e(url('growth/create.php?child_id=' . $childId)) ?>" class="btn btn-primary ms-auto"><i class="fa-solid fa-plus me-1"></i> Catat</a>
 </form>

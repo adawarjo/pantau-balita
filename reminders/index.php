@@ -3,6 +3,7 @@ require_once dirname(__DIR__) . '/includes/bootstrap.php';
 require_login();
 
 $uid = current_user_id();
+sync_immunization_reminders($uid);
 $children = user_children();
 $childId = query_int('child_id');
 $status = query('status', 'active');
@@ -31,8 +32,8 @@ require APP_ROOT . '/includes/header.php';
 ?>
 <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
     <form method="get" class="d-flex flex-wrap gap-2">
-        <select name="child_id" class="form-select w-auto js-auto-submit" aria-label="Anak"><?= child_options($children, $childId, true) ?></select>
-        <select name="status" class="form-select w-auto js-auto-submit" aria-label="Status">
+        <select name="child_id" class="form-select child-select w-auto js-auto-submit" aria-label="Anak"><?= child_options($children, $childId, true) ?></select>
+        <select name="status" class="form-select reminder-status-select w-auto js-auto-submit" aria-label="Status">
             <option value="active" <?= $status === 'active' ? 'selected' : '' ?>>Belum selesai</option>
             <option value="done" <?= $status === 'done' ? 'selected' : '' ?>>Selesai</option>
             <option value="all" <?= $status === 'all' ? 'selected' : '' ?>>Semua</option>
@@ -62,8 +63,9 @@ require APP_ROOT . '/includes/header.php';
                     <?php if ($r['notes']): ?><div class="small"><?= e($r['notes']) ?></div><?php endif; ?>
                 </div>
                 <div class="table-actions d-flex gap-1">
-                    <form method="post" action="<?= e(url('reminders/toggle.php')) ?>">
+                    <form method="post" action="<?= e(url('reminders/toggle.php')) ?>" class="<?= !$r['is_done'] && $r['category'] === 'imunisasi' ? 'js-confirm-immunization' : '' ?>">
                         <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
+                        <?php if (!$r['is_done'] && $r['category'] === 'imunisasi'): ?><input type="hidden" name="add_to_immunization" value="0"><?php endif; ?>
                         <button class="btn btn-sm <?= $r['is_done'] ? 'btn-outline-secondary' : 'btn-outline-success' ?>" title="<?= $r['is_done'] ? 'Aktifkan lagi' : 'Tandai selesai' ?>" aria-label="Ubah status"><i class="fa-solid <?= $r['is_done'] ? 'fa-rotate-left' : 'fa-check' ?>"></i></button>
                     </form>
                     <a href="<?= e(url('reminders/edit.php?id=' . $r['id'])) ?>" class="btn btn-sm btn-outline-secondary" title="Edit" aria-label="Edit"><i class="fa-solid fa-pen"></i></a>

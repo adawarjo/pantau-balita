@@ -94,7 +94,7 @@ require APP_ROOT . '/includes/header.php';
 ?>
 <form method="get" class="card card-body mb-3 filter-bar">
     <div class="row g-2 align-items-end">
-        <div class="col-md-4"><label class="form-label small" for="child_id">Anak</label><select class="form-select js-auto-submit" id="child_id" name="child_id"><?= child_options($children, $childId) ?></select></div>
+        <div class="col-md-4"><label class="form-label small" for="child_id">Anak</label><select class="form-select child-select js-auto-submit" id="child_id" name="child_id"><?= child_options($children, $childId) ?></select></div>
         <div class="col-md-4"><label class="form-label small" for="group">Kelompok usia</label>
             <select class="form-select js-auto-submit" id="group" name="group">
                 <?php foreach ($groups as $g): ?><option value="<?= (int) $g['age_min_months'] ?>" <?= $g['age_min_months'] === $group['age_min_months'] ? 'selected' : '' ?>><?= e($g['age_group_label']) ?></option><?php endforeach; ?>

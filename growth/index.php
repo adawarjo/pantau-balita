@@ -66,7 +66,7 @@ require APP_ROOT . '/includes/header.php';
 <?php else: ?>
 <form class="card card-body filter-bar mb-3" method="get">
     <div class="row g-2 align-items-end">
-        <div class="col-md-3"><label class="form-label small" for="f_child">Anak</label><select class="form-select js-auto-submit" id="f_child" name="child_id"><?= child_options($children, $childId, true) ?></select></div>
+        <div class="col-md-3"><label class="form-label small" for="f_child">Anak</label><select class="form-select child-select js-auto-submit" id="f_child" name="child_id"><?= child_options($children, $childId, true) ?></select></div>
         <div class="col-6 col-md-2"><label class="form-label small" for="f_from">Dari</label><input type="date" class="form-control" id="f_from" name="from" value="<?= e($from) ?>"></div>
         <div class="col-6 col-md-2"><label class="form-label small" for="f_to">Sampai</label><input type="date" class="form-control" id="f_to" name="to" value="<?= e($to) ?>"></div>
         <div class="col-md-3"><label class="form-label small" for="f_q">Cari catatan</label><input type="search" class="form-control" id="f_q" name="q" value="<?= e($q) ?>" placeholder="mis. posyandu"></div>

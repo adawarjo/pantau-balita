@@ -18,6 +18,21 @@ if (!defined('APP_INIT')) {
 
 return [
     [
+        'version' => '1.4.0',
+        'date'    => '2026-12-16',
+        'title'   => 'Pengingat Imunisasi',
+        'summary' => 'Jadwal imunisasi rutin diperbarui mengikuti keputusan Kemenkes dan dibuatkan pengingat otomatis per anak.',
+        'changes' => [
+            ['baru', 'Pengingat imunisasi otomatis berdasarkan tanggal lahir anak tampil di Dashboard dan menu Pengingat.'],
+            ['perbaikan', 'Tanggal pengingat imunisasi otomatis disesuaikan langsung saat tanggal lahir anak diperbarui.'],
+            ['peningkatan', 'Panduan jadwal rutin diperbarui mengikuti KMK HK.01.07/MENKES/1098/2024 beserta perubahan 2025 dan 2026, termasuk vaksin heksavalen dan JE daerah tertentu.'],
+            ['peningkatan', 'Pengingat jadwal yang sudah dicatat diberikan ditandai selesai berdasarkan riwayat imunisasi.'],
+            ['perbaikan', 'Perbaikan gagal membuka formulir catat imunisasi pada MySQL 8.4.'],
+            ['peningkatan', 'Saat pengingat imunisasi ditandai selesai, pengguna dapat langsung membuka formulir catatan imunisasi dengan anak, vaksin, dan dosis terisi.'],
+            ['peningkatan', 'Navigasi seluler lebih nyaman di Android dengan panel menu yang menyesuaikan lebar layar dan area sentuh lebih besar.'],
+        ],
+    ],
+    [
         'version' => '1.3.0',
         'date'    => '2026-10-25',
         'title'   => 'Disclaimer',

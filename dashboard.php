@@ -4,6 +4,7 @@ require_login();
 
 $uid = current_user_id();
 $pdo = db();
+sync_immunization_reminders($uid);
 $children = user_children();
 
 // Data ringkas per anak
@@ -172,10 +173,11 @@ require APP_ROOT . '/includes/header.php';
                             <div class="fw-bold"><?= e($r['title']) ?> <?php if ($late): ?><span class="badge badge-soft-danger ms-1">Terlewat</span><?php endif; ?></div>
                             <div class="small text-muted"><?= e($r['child_name']) ?> · <?= e(tgl_indo($r['due_date'])) ?><?= $r['due_time'] ? ' ' . e(substr($r['due_time'], 0, 5)) : '' ?> (<?= e(relative_day_label($r['due_date'])) ?>)</div>
                         </div>
-                        <form method="post" action="<?= e(url('reminders/toggle.php')) ?>">
+                        <form method="post" action="<?= e(url('reminders/toggle.php')) ?>" class="<?= $r['category'] === 'imunisasi' ? 'js-confirm-immunization' : '' ?>">
                             <?= csrf_field() ?>
                             <input type="hidden" name="id" value="<?= (int) $r['id'] ?>">
                             <input type="hidden" name="back" value="dashboard">
+                            <?php if ($r['category'] === 'imunisasi'): ?><input type="hidden" name="add_to_immunization" value="0"><?php endif; ?>
                             <button class="btn btn-sm btn-outline-success" title="Tandai selesai" aria-label="Tandai selesai"><i class="fa-solid fa-check"></i></button>
                         </form>
                     </div>

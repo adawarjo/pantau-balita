@@ -134,6 +134,36 @@
     // ---- Konfirmasi hapus dengan SweetAlert2 ----
     document.addEventListener('submit', function (ev) {
         const form = ev.target;
+        if (form.classList.contains('js-confirm-immunization') && !form.dataset.confirmed) {
+            ev.preventDefault();
+            const submitChoice = (addToImmunization) => {
+                const field = form.querySelector('[name="add_to_immunization"]');
+                if (field) field.value = addToImmunization ? '1' : '0';
+                form.dataset.confirmed = '1';
+                showLoader(form.action || location.href);
+                form.submit();
+            };
+            if (!window.Swal) {
+                submitChoice(confirm('Tambahkan juga catatan imunisasi? Pilih OK untuk membuka formulir catatan, atau Cancel untuk menyelesaikan pengingat saja.'));
+                return;
+            }
+            Swal.fire({
+                title: 'Pengingat imunisasi selesai?',
+                text: 'Apakah imunisasi ini ingin dicatat juga di data imunisasi?',
+                icon: 'question',
+                showDenyButton: true,
+                showCancelButton: true,
+                confirmButtonText: 'Ya, catat imunisasi',
+                denyButtonText: 'Selesai saja',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#2a9d8f',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) submitChoice(true);
+                else if (result.isDenied) submitChoice(false);
+            });
+            return;
+        }
         if (form.classList.contains('js-confirm-delete') && !form.dataset.confirmed) {
             ev.preventDefault();
             const msg = form.dataset.message || 'Data yang dihapus tidak dapat dikembalikan.';

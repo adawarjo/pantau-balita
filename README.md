@@ -128,6 +128,14 @@ mysql -u root -p pantau_balita < database/migrations/001_disclaimer.sql
 
 atau impor file tersebut lewat phpMyAdmin (tab **Import**). Aplikasi tetap berjalan bila migrasi belum dijalankan, tetapi persetujuan disclaimer belum tersimpan sampai migrasi dilakukan.
 
+Untuk pembaruan jadwal imunisasi pada database yang sudah berjalan, jalankan **sekali**:
+
+```bash
+mysql -u root -p pantau_balita < database/migrations/002_immunization_schedule.sql
+```
+
+Migrasi ini hanya mengganti data referensi jadwal, tidak menghapus riwayat imunisasi atau pengingat pengguna.
+
 ## 9. Konfigurasi
 
 | File | Isi |
@@ -181,7 +189,7 @@ pantau-balita/
 ├── uploads/children/         # foto anak (.htaccess: deny all, disajikan via children/photo.php)
 └── database/
     ├── build/                # sumber pembentuk database.sql (skema, seed, data WHO)
-    └── migrations/           # skrip upgrade database lama (001_disclaimer.sql)
+    └── migrations/           # skrip upgrade database lama (001_disclaimer.sql, 002_immunization_schedule.sql)
 ```
 
 ## 11. Fitur yang sudah selesai
@@ -208,8 +216,8 @@ pantau-balita/
 |---|---|---|
 | **Standar WHO (LMS)** | Disertakan. Diambil dari tabel resmi WHO Child Growth Standards 2006 melalui berkas tabel pustaka open-source *pygrowup* (UNICEF, BSD). Sampel diverifikasi (mis. BB/U laki-laki 0 bln: L=0,3487 M=3,3464 S=0,14602). | Tabel WHO berinterval bulanan sehingga usia di antaranya diinterpolasi linear; selisihnya sangat kecil dibanding tabel harian WHO. |
 | **Indikator perkembangan** | Disarikan dari kelompok kemampuan pedoman SDIDTK / Buku KIA Kemenkes RI, **bukan kutipan verbatim** — ditandai `is_official = 0`. | Cocokkan redaksi dengan Buku KIA edisi terbaru, ubah di tabel `developmental_indicators`, lalu set `is_official = 1`. Daftar ini bukan instrumen skrining (bukan KPSP). |
-| **Jadwal imunisasi** | Program imunisasi rutin Kemenkes (Permenkes 12/2017 + PCV 2022, Rotavirus & IPV2 2023). Hanya panduan tampilan. | Perbarui tabel `immunization_schedule` bila kebijakan pemerintah berubah. |
-| **Notifikasi WA/email/push** | Belum dibuat. Pengingat hanya muncul di dashboard. | Perlu integrasi layanan pihak ketiga dan cron job. |
+| **Jadwal imunisasi** | KMK HK.01.07/MENKES/1098/2024 beserta perubahan KMK 35/2025 dan 2026. Panduan jadwal dan pengingat otomatis; bukan penilaian kelengkapan. | Cocokkan dengan Buku KIA dan petugas kesehatan, terutama imunisasi kejar dan JE daerah tertentu. |
+| **Notifikasi WA/email/push** | Belum dibuat. Pengingat otomatis muncul di dashboard dan menu Pengingat setelah login. | Perlu integrasi layanan pihak ketiga dan cron job untuk notifikasi di luar aplikasi. |
 | **Reset kata sandi via email** | Belum dibuat (memerlukan konfigurasi SMTP). | Tambahkan bila server mendukung pengiriman email. |
 
 ## 13. Hasil pengujian dasar

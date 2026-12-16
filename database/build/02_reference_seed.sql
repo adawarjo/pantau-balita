@@ -4,34 +4,32 @@
 
 -- ---------------------------------------------------------------------
 -- Jadwal imunisasi rutin program pemerintah (Kemenkes RI).
--- Sumber: program imunisasi rutin Kemenkes RI (Permenkes No. 12 Tahun 2017
--- tentang Penyelenggaraan Imunisasi) beserta penambahan antigen baru
--- PCV (nasional 2022), Rotavirus (nasional 2023) dan IPV dosis 2
--- (nasional 2023). Jadwal dapat diperbarui pemerintah; selalu cocokkan
+-- Sumber: KMK HK.01.07/MENKES/1098/2024 sebagaimana diubah dengan
+-- KMK HK.01.07/MENKES/35/2025 dan perubahan 2026 (JDIH Kemenkes).
+-- Jadwal dapat diperbarui pemerintah; selalu cocokkan
 -- dengan Buku KIA dan petugas kesehatan. Tabel ini hanya panduan tampilan,
 -- BUKAN dasar untuk menyatakan imunisasi anak "lengkap".
 -- ---------------------------------------------------------------------
 INSERT INTO immunization_schedule (vaccine_name, dose_label, recommended_age_months, age_label, notes, source, sort_order) VALUES
-('Hepatitis B (HB0)', 'Dosis lahir', 0, '0 bulan (< 24 jam)', 'Idealnya diberikan kurang dari 24 jam setelah lahir', 'Program imunisasi rutin Kemenkes RI', 10),
-('BCG', 'Dosis 1', 1, '1 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 20),
-('Polio tetes (OPV)', 'Dosis 1', 1, '1 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 30),
-('DPT-HB-Hib', 'Dosis 1', 2, '2 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 40),
-('Polio tetes (OPV)', 'Dosis 2', 2, '2 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 50),
-('PCV', 'Dosis 1', 2, '2 bulan', 'Antigen baru, nasional sejak 2022', 'Program imunisasi rutin Kemenkes RI', 60),
-('Rotavirus (RV)', 'Dosis 1', 2, '2 bulan', 'Antigen baru, nasional sejak 2023', 'Program imunisasi rutin Kemenkes RI', 70),
-('DPT-HB-Hib', 'Dosis 2', 3, '3 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 80),
-('Polio tetes (OPV)', 'Dosis 3', 3, '3 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 90),
-('PCV', 'Dosis 2', 3, '3 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 100),
-('Rotavirus (RV)', 'Dosis 2', 3, '3 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 110),
-('DPT-HB-Hib', 'Dosis 3', 4, '4 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 120),
-('Polio tetes (OPV)', 'Dosis 4', 4, '4 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 130),
-('Polio suntik (IPV)', 'Dosis 1', 4, '4 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 140),
-('Rotavirus (RV)', 'Dosis 3', 4, '4 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 150),
-('Campak-Rubela (MR)', 'Dosis 1', 9, '9 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 160),
-('Polio suntik (IPV)', 'Dosis 2', 9, '9 bulan', 'Nasional sejak 2023', 'Program imunisasi rutin Kemenkes RI', 170),
-('PCV', 'Dosis 3 (lanjutan)', 12, '12 bulan', NULL, 'Program imunisasi rutin Kemenkes RI', 180),
-('DPT-HB-Hib', 'Dosis lanjutan', 18, '18 bulan', 'Imunisasi lanjutan baduta', 'Program imunisasi rutin Kemenkes RI', 190),
-('Campak-Rubela (MR)', 'Dosis lanjutan', 18, '18 bulan', 'Imunisasi lanjutan baduta', 'Program imunisasi rutin Kemenkes RI', 200);
+('Hepatitis B (HB0)', 'Dosis lahir', 0, '0 bulan (< 24 jam)', 'Diberikan maksimal 24 jam setelah lahir', 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 10),
+('BCG', 'Dosis 1', 1, '1 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 20),
+('Polio tetes (b-OPV)', 'Dosis 1', 0, '0-1 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 30),
+('DPT-HB-Hib-IPV (Heksavalen)', 'Dosis 1', 2, '2 bulan', 'Menggabungkan komponen DPT-HB-Hib dan IPV', 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 40),
+('Polio tetes (b-OPV)', 'Dosis 2', 2, '2 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 50),
+('PCV', 'Dosis 1', 2, '2 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 60),
+('Rotavirus (RV)', 'Dosis 1', 2, '2 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 70),
+('DPT-HB-Hib-IPV (Heksavalen)', 'Dosis 2', 3, '3 bulan', 'Menggabungkan komponen DPT-HB-Hib dan IPV', 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 80),
+('Polio tetes (b-OPV)', 'Dosis 3', 3, '3 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 90),
+('PCV', 'Dosis 2', 3, '3 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 100),
+('Rotavirus (RV)', 'Dosis 2', 3, '3 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 110),
+('DPT-HB-Hib-IPV (Heksavalen)', 'Dosis 3', 4, '4 bulan', 'Menggabungkan komponen DPT-HB-Hib dan IPV', 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 120),
+('Polio tetes (b-OPV)', 'Dosis 4', 4, '4 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 130),
+('Rotavirus (RV)', 'Dosis 3', 4, '4 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 140),
+('Campak-Rubela (MR)', 'Dosis 1', 9, '9 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 150),
+('Japanese Encephalitis (JE)', 'Dosis 1', 10, '10 bulan', 'Hanya untuk daerah tertentu', 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 160),
+('PCV', 'Dosis 3 (lanjutan)', 12, '12 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 170),
+('Vaksin yang mengandung DPT', 'Dosis lanjutan', 18, '18 bulan', 'Diutamakan DPT-HB-Hib (Pentavalen); Heksavalen bila Pentavalen tidak tersedia sesuai pemberitahuan Kemenkes', 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 180),
+('Campak-Rubela (MR)', 'Dosis lanjutan', 18, '18 bulan', NULL, 'KMK Kemenkes HK.01.07/MENKES/1098/2024 jo. 35/2025 dan perubahan 2026', 190);
 
 -- ---------------------------------------------------------------------
 -- Indikator perkembangan per kelompok usia.

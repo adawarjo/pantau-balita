@@ -43,7 +43,7 @@ require APP_ROOT . '/includes/header.php';
 ?>
 <form method="get" class="d-flex flex-wrap gap-2 align-items-center mb-3">
     <label for="child_id" class="fw-bold">Anak:</label>
-    <select id="child_id" name="child_id" class="form-select w-auto js-auto-submit"><?= child_options($children, $childId) ?></select>
+    <select id="child_id" name="child_id" class="form-select child-select w-auto js-auto-submit"><?= child_options($children, $childId) ?></select>
     <span class="text-muted small">Usia <?= e(age_label($child['birth_date'])) ?></span>
     <div class="ms-auto d-flex gap-2">
         <a href="<?= e(url('development/history.php?child_id=' . $childId)) ?>" class="btn btn-outline-primary"><i class="fa-solid fa-clock-rotate-left me-1"></i> Riwayat</a>

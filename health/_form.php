@@ -51,7 +51,7 @@ function health_form(array $d, array $err, array $children, ?int $id = null): vo
         <div class="row g-3">
             <div class="col-md-4">
                 <label class="form-label required" for="child_id">Anak</label>
-                <select class="form-select<?= invalid($err, 'child_id') ?>" id="child_id" name="child_id" required>
+                <select class="form-select child-select<?= invalid($err, 'child_id') ?>" id="child_id" name="child_id" required>
                     <option value="">— Pilih anak —</option><?= child_options($children, (int) $d['child_id']) ?>
                 </select><?= field_error($err, 'child_id') ?>
             </div>

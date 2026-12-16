@@ -357,6 +357,65 @@ function find_owned_reminder(int $id): ?array
     return $st->fetch() ?: null;
 }
 
+/** Sinkronkan pengingat jadwal imunisasi rutin Kemenkes ke daftar pengingat. */
+function sync_immunization_reminders(int $userId): void
+{
+    $pdo = db();
+    $childrenSt = $pdo->prepare('SELECT id, birth_date FROM children WHERE user_id = ?');
+    $childrenSt->execute([$userId]);
+    $children = $childrenSt->fetchAll();
+    if (!$children) return;
+
+    $schedule = $pdo->query('SELECT vaccine_name, dose_label, recommended_age_months, age_label, notes FROM immunization_schedule ORDER BY sort_order')->fetchAll();
+    $recordSt = $pdo->prepare("SELECT vaccine_name, dose, status FROM immunization_records WHERE child_id = ?");
+    $findSt = $pdo->prepare('SELECT id, due_date FROM reminders WHERE user_id = ? AND child_id = ? AND title = ? LIMIT 1');
+    $insertSt = $pdo->prepare("INSERT INTO reminders (user_id, child_id, title, category, due_date, notes) VALUES (?, ?, ?, 'imunisasi', ?, ?)");
+    $updateDateSt = $pdo->prepare('UPDATE reminders SET due_date = ? WHERE id = ? AND due_date <> ?');
+    $doneSt = $pdo->prepare('UPDATE reminders SET is_done = 1, done_at = NOW() WHERE id = ? AND is_done = 0');
+
+    foreach ($children as $child) {
+        $recordSt->execute([$child['id']]);
+        $records = $recordSt->fetchAll();
+        foreach ($schedule as $item) {
+            // JE hanya program di daerah tertentu; jangan membuat pengingat nasional.
+            if (strpos(mb_strtolower($item['vaccine_name']), '(je)') !== false) continue;
+            $title = 'Imunisasi: ' . $item['vaccine_name'] . ' — ' . $item['dose_label'];
+            $birth = new DateTimeImmutable($child['birth_date']);
+            $months = (int) $item['recommended_age_months'];
+            $day = (int) $birth->format('d');
+            $targetMonth = $birth->modify('first day of this month')->modify('+' . $months . ' months');
+            $targetDate = $targetMonth->setDate((int) $targetMonth->format('Y'), (int) $targetMonth->format('m'), min($day, (int) $targetMonth->format('t')))->format('Y-m-d');
+            $given = false;
+            foreach ($records as $record) {
+                if ($record['status'] !== 'diberikan') continue;
+                $vaccine = mb_strtolower($record['vaccine_name']);
+                $scheduled = mb_strtolower($item['vaccine_name']);
+                $sameVaccine = $vaccine === $scheduled
+                    || (strpos($scheduled, 'b-opv') !== false && (strpos($vaccine, 'opv') !== false || strpos($vaccine, 'polio tetes') !== false))
+                    || (strpos($scheduled, 'heksavalen') !== false && (strpos($vaccine, 'heksavalen') !== false || strpos($vaccine, 'dpt-hb-hib') !== false))
+                    || (strpos($scheduled, 'vaksin yang mengandung dpt') !== false && (strpos($vaccine, 'dpt') !== false || strpos($vaccine, 'heksavalen') !== false));
+                $dose = mb_strtolower(trim((string) $record['dose']));
+                $scheduledDose = mb_strtolower(trim($item['dose_label']));
+                $sameDose = $dose === $scheduledDose;
+                if ($sameVaccine && $sameDose) { $given = true; break; }
+            }
+            $findSt->execute([$userId, $child['id'], $title]);
+            $existing = $findSt->fetch();
+            if ($existing && $existing['due_date'] !== $targetDate) {
+                $updateDateSt->execute([$targetDate, $existing['id'], $targetDate]);
+            }
+            if ($given) {
+                if ($existing) $doneSt->execute([$existing['id']]);
+                continue;
+            }
+            if ($existing) continue;
+            $note = 'Pengingat otomatis berdasarkan jadwal imunisasi program Kemenkes (' . $item['age_label'] . '). Cocokkan dengan Buku KIA/petugas kesehatan.';
+            if ($item['notes']) $note .= ' ' . $item['notes'] . '.';
+            $insertSt->execute([$userId, $child['id'], $title, $targetDate, $note]);
+        }
+    }
+}
+
 /* =========================================================
  * Tampilan bantu
  * ========================================================= */

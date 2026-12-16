@@ -44,7 +44,13 @@ if ($child) {
     $st = db()->prepare("SELECT vaccine_name, dose, given_at FROM immunization_records WHERE child_id = ? AND status = 'diberikan'");
     $st->execute([$childId]);
     foreach ($st->fetchAll() as $g) {
-        $given[mb_strtolower($g['vaccine_name'] . '|' . $g['dose'])] = $g['given_at'];
+        $key = mb_strtolower($g['vaccine_name'] . '|' . $g['dose']);
+        $given[$key] = $g['given_at'];
+        // Catatan lama DPT-HB-Hib tetap cocok dengan jadwal yang kini memakai heksavalen.
+        if (strpos(mb_strtolower($g['vaccine_name']), 'dpt-hb-hib') !== false || strpos(mb_strtolower($g['vaccine_name']), 'heksavalen') !== false) {
+            $given[mb_strtolower('DPT-HB-Hib-IPV (Heksavalen)|' . $g['dose'])] = $g['given_at'];
+            $given[mb_strtolower('Vaksin yang mengandung DPT|' . $g['dose'])] = $g['given_at'];
+        }
     }
     $ageMonths = age_parts($child['birth_date'])['total_months'];
 }
@@ -56,7 +62,7 @@ require APP_ROOT . '/includes/header.php';
 <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
     <form method="get" class="d-flex gap-2 align-items-center">
         <label for="child_id" class="fw-bold">Anak:</label>
-        <select id="child_id" name="child_id" class="form-select w-auto js-auto-submit"><?= child_options($children, $childId, true) ?></select>
+        <select id="child_id" name="child_id" class="form-select child-select w-auto js-auto-submit"><?= child_options($children, $childId, true) ?></select>
     </form>
     <a href="<?= e(url('immunization/create.php' . ($childId ? '?child_id=' . $childId : ''))) ?>" class="btn btn-primary ms-auto"><i class="fa-solid fa-plus me-1"></i> Catat Imunisasi</a>
 </div>
@@ -143,7 +149,7 @@ require APP_ROOT . '/includes/header.php';
         <div class="note-box mb-3">
             <i class="fa-solid fa-circle-info me-1"></i>Tabel ini hanya panduan untuk membantu mencatat. Status "Tercatat" berarti orangtua sudah memasukkan catatan dengan nama vaksin dan dosis yang sama,
             <strong>bukan</strong> pernyataan bahwa imunisasi anak lengkap. Jadwal dapat berubah sesuai kebijakan Kementerian Kesehatan;
-            selalu cocokkan dengan Buku KIA dan petugas kesehatan. Sumber: <?= e($schedule[0]['source'] ?? '-') ?>.
+            selalu cocokkan dengan Buku KIA dan petugas kesehatan. Pengingat otomatisnya tampil di Dashboard dan menu Pengingat. Sumber: <?= e($schedule[0]['source'] ?? '-') ?>.
         </div>
     </div>
     <div class="table-responsive">

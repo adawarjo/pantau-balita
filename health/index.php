@@ -50,7 +50,7 @@ require APP_ROOT . '/includes/header.php';
 <form class="card card-body filter-bar mb-3" method="get">
     <input type="hidden" name="view" value="<?= e($view) ?>">
     <div class="row g-2 align-items-end">
-        <div class="col-md-3"><label class="form-label small" for="f_child">Anak</label><select class="form-select" id="f_child" name="child_id"><?= child_options($children, $childId, true) ?></select></div>
+        <div class="col-md-3"><label class="form-label small" for="f_child">Anak</label><select class="form-select child-select" id="f_child" name="child_id"><?= child_options($children, $childId, true) ?></select></div>
         <div class="col-md-3"><label class="form-label small" for="f_type">Jenis</label>
             <select class="form-select" id="f_type" name="type"><option value="">Semua jenis</option>
                 <?php foreach (HEALTH_TYPES as $k => $l): ?><option value="<?= e($k) ?>" <?= $type === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?>

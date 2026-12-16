@@ -79,7 +79,7 @@ function imm_create_reminder(array $clean, array $child): void
 
 function imm_form(array $d, array $err, array $children, ?int $id = null): void
 {
-    $vaccines = db()->query('SELECT DISTINCT vaccine_name FROM immunization_schedule ORDER BY sort_order')->fetchAll(PDO::FETCH_COLUMN);
+    $vaccines = db()->query('SELECT vaccine_name FROM immunization_schedule GROUP BY vaccine_name ORDER BY MIN(sort_order)')->fetchAll(PDO::FETCH_COLUMN);
     ?>
     <form method="post" novalidate>
         <?= csrf_field() ?>
@@ -87,7 +87,7 @@ function imm_form(array $d, array $err, array $children, ?int $id = null): void
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label required" for="child_id">Anak</label>
-                <select class="form-select<?= invalid($err, 'child_id') ?>" id="child_id" name="child_id" required>
+                <select class="form-select child-select<?= invalid($err, 'child_id') ?>" id="child_id" name="child_id" required>
                     <option value="">— Pilih anak —</option><?= child_options($children, (int) $d['child_id']) ?>
                 </select><?= field_error($err, 'child_id') ?>
             </div>
